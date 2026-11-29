@@ -8,7 +8,9 @@
 ---
 
 ## 🎯 Project Overview
-An end-to-end B2B sales pipeline analytics solution built to identify **funnel bottlenecks**, **high-ROI acquisition channels**, and **revenue forecast accuracy** across **108 CRM deals**, **5 sales reps**, and **3 global regions** (*India, UAE/GCC, Europe*).
+**RelayFlow** is a B2B workflow automation and enterprise SaaS provider selling mid-market software subscriptions (`$15K–$88K` ACV) to **FinTech, Healthcare, Logistics, E-Commerce, and Manufacturing** clients across **India, UAE/GCC, and Europe**. 
+
+This end-to-end CRM analytics solution diagnoses **funnel drop-offs**, **lead channel ROI**, and **weighted pipeline coverage** across **108 enterprise deals** and **5 regional account executives**.
 
 ---
 
@@ -45,6 +47,7 @@ An end-to-end B2B sales pipeline analytics solution built to identify **funnel b
 * `RelayFlow_B2B_Sales_CRM_Analytics_PowerBI.pbix` — Interactive Power BI model & visuals
 * `RelayFlow_B2B_Sales_CRM_Analytics_sql_query.sql` — Complete T-SQL analysis queries
 * `RelayFlow_B2B_Sales_CRM_Analytics_Excel.xlsx` — Source CRM dataset
+
 
 
 ## 📜 License & Usage
