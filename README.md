@@ -62,21 +62,25 @@ This end-to-end solution transforms raw CRM opportunity logs into a normalized *
    * Built a dedicated `_Measures` table (`CALCULATE`, `SUMX`, `SWITCH`, `DATEDIFF`, `REMOVEFILTERS`) with dynamic **Industry**, **Region**, and **Lead Source** slicers on a single executive view.
 
 ---
+🏗️ Star Schema Data Model & Row-Level Security (RLS)
 
-## 🗂️ Repository Files & How to Reproduce
 
-| File Name | Description |
-| :--- | :--- |
-| `01_Executive overview screenshot.png` | High-resolution preview of the Executive Overview Power BI dashboard |
-| `Pdf_RelayFlow_B2B_Sales_CRM_Analytics_PowerBI.pdf` | Exported PDF version of the report for quick recruiter viewing |
-| `RelayFlow_B2B_Sales_CRM_Analytics_PowerBI.pbix` | Interactive Power BI Desktop file with custom DAX measures & star schema |
-| `RelayFlow_B2B_Sales_CRM_Analytics_sql_query.sql` | Complete T-SQL script covering funnel conversion, pipeline valuation, rep ranking & loss analysis |
-| `RelayFlow_B2B_Sales_CRM_Analytics_Excel.xlsx` | Source B2B CRM dataset (108 deals, 5 sales reps, 7 ordered funnel stages) |
+1. Star Schema Architecture
 
-### Quick Reproduction Steps
-1. Import `RelayFlow_B2B_Sales_CRM_Analytics_Excel.xlsx` into **SQL Server Management Studio (SSMS)**.
-2. Run `RelayFlow_B2B_Sales_CRM_Analytics_sql_query.sql` to reproduce all funnel conversion, pipeline valuation, rep ranking, and loss root-cause queries.
-3. Open `RelayFlow_B2B_Sales_CRM_Analytics_PowerBI.pbix` in **Power BI Desktop** (or view `Pdf_RelayFlow_B2B_Sales_CRM_Analytics_PowerBI.pdf` directly in GitHub).
+To ensure fast DAX evaluation and unambiguous filter propagation, the semantic model follows a clean Star Schema design:
+• Fact Table (Fact_Deals): Central transaction table capturing deal values, creation/close dates, lead sources, industries, and loss reasons.
+• Dimension Tables (Dim_Salespeople, Dim_FunnelStages): Connected via one-to-many (1:*), single-direction relationships (Dim ➔ Fact) to slice pipeline metrics cleanly.
+• Dedicated Measures Table (_measures): Centralizes all custom DAX KPIs (Total Won Revenue, Open Pipeline, Weighted Pipeline, Win Rate %, Avg Sales Cycle Days, and Quota Attainment %).
+
+2. Enterprise Data Governance & Row-Level Security (RLS)
+
+To enforce territory-level access control (PL-300 standard) without duplicating reports, Row-Level Security (RLS) was configured on the Dim_Salespeople dimension table so regional managers only access their authorized sales team's data:
+• Role Configured: UAE_GCC_Manager
+• DAX Security Filter (Dim_Salespeople):dax
+[Salesperson_Name] IN { "Zoya Khan", "Rohan Desai" }
+Use code with caution.
+• Filter Propagation: Securing Dim_Salespeople automatically propagates down the one-to-many relationship to Fact_Deals, dynamically restricting all dashboard visuals and KPIs ($8,26,000 Total Won Revenue, 62.5% Win Rate, 93.9% Quota Attainment) to the UAE/GCC sales team.
+• Validation: Tested and verified in Power BI Desktop using Modeling ➔ View as (UAE_GCC_Manager).
 
 ---
 
