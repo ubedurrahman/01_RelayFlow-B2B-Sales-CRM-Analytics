@@ -83,6 +83,21 @@ Use code with caution.
 • Validation: Tested and verified in Power BI Desktop using Modeling ➔ View as (UAE_GCC_Manager).
 
 ---
+⚡ Performance Optimization & Incremental Refresh (PL-300 Standard)
+
+
+1. Partition-Based Incremental Refresh (Fact_Deals)
+
+To scale data ingestion for high-volume CRM pipelines without reloading historical records on every refresh, Incremental Refresh was configured using Power Query RangeStart and RangeEnd (Date/Time) parameters with native SQL Query Folding enabled:
+• Historical Archive Partition: Retains 2 Years of historical deal data (1/1/2024 to 11/12/2026).
+• Active Incremental Window: Refreshes only the most recent 7 Days of pipeline activity (12/12/2026 to 18/12/2026), significantly cutting refresh duration and database load.
+
+2. Visual & DAX Query Benchmarking (Performance Analyzer)
+
+Report rendering speed and DAX measure efficiency were audited using Power BI’s built-in Performance Analyzer:
+• Every dashboard visual—including the Funnel Deals Reached by Stage (337 ms), Total Won Revenue by Industry (335 ms), Lead Source Combo Chart (333 ms), KPI Cards (337 ms), and Salesperson Performance Matrix (395 ms)—renders in under 0.5 seconds (<500 ms).
+
+---
 
 ## 📜 License & Usage
 © 2026 **Md Ubed Ur Rahman**. All rights reserved. Shared for portfolio and recruiter evaluation purposes.
